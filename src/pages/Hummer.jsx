@@ -1,16 +1,44 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useFadeIn, useBarAnimation } from "../hooks/useAnimations";
 
 export default function Hummer({ navigate }) {
   useFadeIn(); useBarAnimation();
   useEffect(() => { window.scrollTo(0, 0); }, []);
+  const [portrait, setPortrait] = useState("anime");
+  const portraits = {
+        anime: {
+          src: "https://i.ibb.co/qF452FjG/Lara-Tybur-29-character-image-29.webp",
+          caption: "Титан Молот Войны  — аниме версия",
+        },
+        manga: {
+          src: "https://i.ibb.co/vCDJD2jr/image.png",
+          caption: "Титан Молот Войны — оригинал манги",
+        },
+      };
   return (
     <>
       <div className="noise-overlay" /><div className="blood-splatter top-left" />
       <section className="char-page-header"><div className="container">
         <div className="char-portrait fade-in-up">
-          <img src="https://i.ibb.co/qF452FjG/Lara-Tybur-29-character-image-29.webp" onError={e=>{e.target.onerror=null;e.target.src="https://placehold.co/400x500/0a1a1a/c0392b?text=War+Hammer"}} alt="Титан Молот Войны" />
-          <p className="portrait-caption">Титан Молот Войны — Лара Тайбер · Девять Титанов</p>
+          <img
+              src={portraits[portrait].src}
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = "https://placehold.co/400x500/0a0a0a/c0392b?text=Willy";
+              }}
+              alt="Имир"
+            />
+             <p className="portrait-caption">{portraits[portrait].caption}</p>
+            <div className="portrait-buttons">
+              <button
+                className={`portrait-btn ${portrait === "anime" ? "active-anime" : ""}`}
+                onClick={() => setPortrait("anime")}
+              >🎬 АНИМЕ</button>
+              <button
+                className={`portrait-btn ${portrait === "manga" ? "active-manga" : ""}`}
+                onClick={() => setPortrait("manga")}
+              >📖 МАНГА</button>
+            </div>
         </div>
         <div className="char-intro fade-in-up delay-1">
           <p className="breadcrumb"><a onClick={()=>navigate("home")}>Главная</a> › Титаны › Молот Войны</p>

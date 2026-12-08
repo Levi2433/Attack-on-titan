@@ -1,11 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useFadeIn, useBarAnimation } from "../hooks/useAnimations";
 
 export default function Imir({ navigate }) {
   useFadeIn();
   useBarAnimation();
   useEffect(() => { window.scrollTo(0, 0); }, []);
-
+const [portrait, setPortrait] = useState("anime");
+const portraits = {
+        anime: {
+          src: "https://i.ibb.co/wN3C1WyD/ymir-fritzs-character-v0-b42xta20uypc1.webp",
+          caption: "Имир Фриц — аниме версия",
+        },
+        manga: {
+          src: "https://i.ibb.co/Fb3hWxfK/image.png",
+          caption: "Имир Фриц — оригинал манги",
+        },
+      };
   return (
     <>
       <div className="noise-overlay" />
@@ -15,11 +25,24 @@ export default function Imir({ navigate }) {
         <div className="container">
           <div className="char-portrait fade-in-up">
             <img
-              src="https://i.ibb.co/wN3C1WyD/ymir-fritzs-character-v0-b42xta20uypc1.webp"
-              onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/400x500/0a1a1a/c0392b?text=Ymir+Fritz"; }}
+              src={portraits[portrait].src}
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = "https://placehold.co/400x500/0a0a0a/c0392b?text=Willy";
+              }}
               alt="Имир Фриц"
             />
-            <p className="portrait-caption">Имир Фриц — Прародительница · Первая в истории Эльдии</p>
+             <p className="portrait-caption">{portraits[portrait].caption}</p>
+            <div className="portrait-buttons">
+              <button
+                className={`portrait-btn ${portrait === "anime" ? "active-anime" : ""}`}
+                onClick={() => setPortrait("anime")}
+              >🎬 АНИМЕ</button>
+              <button
+                className={`portrait-btn ${portrait === "manga" ? "active-manga" : ""}`}
+                onClick={() => setPortrait("manga")}
+              >📖 МАНГА</button>
+            </div>
           </div>
           <div className="char-intro fade-in-up delay-1">
             <p className="breadcrumb">

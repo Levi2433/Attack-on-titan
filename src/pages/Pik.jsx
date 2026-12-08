@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useFadeIn, useBarAnimation } from "../hooks/useAnimations";
 
 export default function Pik({ navigate }) {
@@ -7,7 +7,17 @@ export default function Pik({ navigate }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
+const [portrait, setPortrait] = useState("anime");
+const portraits = {
+        anime: {
+          src: "https://i.ibb.co/ymYqJ86h/93d1431e76314443c02c82ca917ebc7e.jpg",
+          caption: "Пик Фингер — аниме версия",
+        },
+        manga: {
+          src: "https://i.ibb.co/fVjg5GHr/image.png",
+          caption: "Пик Фингер — оригинал манги",
+        },
+      };
   return (
     <>
       <div className="noise-overlay" />
@@ -17,17 +27,24 @@ export default function Pik({ navigate }) {
         <div className="container">
           <div className="char-portrait fade-in-up">
             <img
-              src="https://i.ibb.co/ymYqJ86h/93d1431e76314443c02c82ca917ebc7e.jpg"
+              src={portraits[portrait].src}
               onError={(e) => {
                 e.target.onerror = null;
-                e.target.src =
-                  "https://placehold.co/400x500/0a1a1a/c0392b?text=Пик";
+                e.target.src = "https://placehold.co/400x500/0a0a0a/c0392b?text=Willy";
               }}
-              alt="Пик Фингер"
+              alt="Пик Фингер "
             />
-            <p className="portrait-caption">
-              Пик Фингер — Воин Марлии · Повозочный Титан
-            </p>
+             <p className="portrait-caption">{portraits[portrait].caption}</p>
+            <div className="portrait-buttons">
+              <button
+                className={`portrait-btn ${portrait === "anime" ? "active-anime" : ""}`}
+                onClick={() => setPortrait("anime")}
+              >🎬 АНИМЕ</button>
+              <button
+                className={`portrait-btn ${portrait === "manga" ? "active-manga" : ""}`}
+                onClick={() => setPortrait("manga")}
+              >📖 МАНГА</button>
+            </div>
           </div>
           <div className="char-intro fade-in-up delay-1">
             <p className="breadcrumb">

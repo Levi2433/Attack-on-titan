@@ -1,57 +1,105 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import "./style.css";
-// import "./i18n";
+
 import Navbar from "./components/Navbar";
 
-// Pages
-import Author from '../src/pages/Author'
-import Yegerist from "../src/pages/Yegerist"
-import Home     from "./pages/Home";
-import Annie    from "./pages/Annie";
-import Armin    from "./pages/Armin";
-import Berthold from "./pages/Berthold";
-import Connie   from "./pages/Connie";
-import Eren     from "./pages/Eren";
-import Erwin    from "./pages/Erwin";
-import Hange    from "./pages/Hange";
-import Hummer   from "./pages/Hummer";
-import Imer     from "./pages/Imer";
-import Imir     from "./pages/Imir";
-import Jean     from "./pages/Jean";
-import Levi     from "./pages/Levi";
-import Mikasa   from "./pages/Mikasa";
-import Military from "./pages/Military";
-import Pik      from "./pages/Pik";
-import Porko    from "./pages/Porko";
-import Rainer   from "./pages/Rainer";
-import Sasha    from "./pages/Sasha";
-import Series   from "./pages/Series";
-import Walls    from "./pages/Walls";
-import Zik      from "./pages/Zik";
-import Manga    from "../src/pages/Manga"
-import Studio   from "../src/pages/Studio" 
-import Flock    from "../src/pages/Flock" 
-import Paradis  from "../src/pages/Paradis" 
-import Marli    from "../src/pages/Marli"
-import Weapon    from "../src/pages/Weapon"
-import Titan    from "../src/pages/Titan"
-import Historia     from "./pages/Historia";
-import Grisha     from "./pages/Grisha";
-import Akerman     from "./pages/Akerman";
-import Kenny     from "./pages/Kenny";
-import Falko     from "./pages/Falko";
-import Gabi from "../src/pages/Gabi"
-import MangavsAnime from "../src/pages/MangavsAnime"
-import Games from "../src/pages/Game"
-import Ranobe from "../src/pages/Ranobe"
-import Movie from "../src/pages/Movie"
+
+const Author      = lazy(() => import("../src/pages/Author"));
+const Yegerist     = lazy(() => import("../src/pages/Yegerist"));
+const Home         = lazy(() => import("./pages/Home"));
+const Annie        = lazy(() => import("./pages/Annie"));
+const Armin        = lazy(() => import("./pages/Armin"));
+const Berthold     = lazy(() => import("./pages/Berthold"));
+const Connie       = lazy(() => import("./pages/Connie"));
+const Eren         = lazy(() => import("../src/pages/Eren"));
+const Erwin        = lazy(() => import("./pages/Erwin"));
+const Hange        = lazy(() => import("./pages/Hange"));
+const Hummer       = lazy(() => import("./pages/Hummer"));
+const Imer         = lazy(() => import("./pages/Imer"));
+const Imir         = lazy(() => import("./pages/Imir"));
+const Jean         = lazy(() => import("./pages/Jean"));
+const Levi         = lazy(() => import("./pages/Levi"));
+const Mikasa       = lazy(() => import("./pages/Mikasa"));
+const Military     = lazy(() => import("./pages/Military"));
+const Pik          = lazy(() => import("./pages/Pik"));
+const Porko        = lazy(() => import("./pages/Porko"));
+const Rainer       = lazy(() => import("./pages/Rainer"));
+const Sasha        = lazy(() => import("./pages/Sasha"));
+const Series       = lazy(() => import("./pages/Series"));
+const Walls        = lazy(() => import("./pages/Walls"));
+const Zik          = lazy(() => import("./pages/Zik"));
+const Manga        = lazy(() => import("../src/pages/Manga"));
+const Studio       = lazy(() => import("../src/pages/Studio"));
+const Flock        = lazy(() => import("../src/pages/Flock"));
+const Paradis      = lazy(() => import("../src/pages/Paradis"));
+const Marli        = lazy(() => import("../src/pages/Marli"));
+const Weapon       = lazy(() => import("../src/pages/Weapon"));
+const Titan        = lazy(() => import("../src/pages/Titan"));
+const Historia     = lazy(() => import("./pages/Historia"));
+const Grisha       = lazy(() => import("./pages/Grisha"));
+const Akerman      = lazy(() => import("./pages/Akerman"));
+const Kenny        = lazy(() => import("./pages/Kenny"));
+const Falko        = lazy(() => import("./pages/Falko"));
+const Gabi         = lazy(() => import("../src/pages/Gabi"));
+const MangavsAnime = lazy(() => import("../src/pages/MangavsAnime"));
+const Games        = lazy(() => import("../src/pages/Game"));
+const Ranobe       = lazy(() => import("../src/pages/Ranobe"));
+const Movie        = lazy(() => import("../src/pages/Movie"));
+const Chibi        = lazy(() => import("../src/pages/Chibi"));
+const Ova          = lazy(() => import("../src/pages/Ova"));
+const First        = lazy(() => import("../src/pages/First"));
+const Karla        = lazy(() => import("../src/pages/Karla"));
+const Piksis       = lazy(() => import("../src/pages/Piksis"));
+const Fritz        = lazy(() => import("../src/pages/Fritz"));
+const Second       = lazy(() => import("../src/pages/Second"));
+const Kit          = lazy(() => import("../src/pages/Kit"));
+const Third        = lazy(() => import("../src/pages/Third"));
+const Final        = lazy(() => import("../src/pages/Final"));
+const Magat        = lazy(() => import("../src/pages/Magat"));
+const Eldian       = lazy(() => import("../src/pages/Eldian"));
+const Elena        = lazy(() => import("../src/pages/Yelena"));
+const Willy        = lazy(() => import("../src/pages/Willy"));
+const Soundtrack        = lazy(() => import("../src/pages/Soundtrack"));
+const Music        = lazy(() => import("../src/pages/Music"));
+const Fakt        = lazy(() => import("../src/pages/Fakt"));
 
 
-// Season pages
-import Season1 from "./pages/seasons/Season1";
-import Season2 from "./pages/seasons/Season2";
-import Season3 from "./pages/seasons/Season3";
-import Season4 from "./pages/seasons/Season4";
+
+// Season pages (lazy-loaded)
+const Season1 = lazy(() => import("./pages/seasons/Season1"));
+const Season2 = lazy(() => import("./pages/seasons/Season2"));
+const Season3 = lazy(() => import("./pages/seasons/Season3"));
+const Season4 = lazy(() => import("./pages/seasons/Season4"));
+
+// Loading fallback — sayt dizayniga mos, minimal spinner
+function PageLoader() {
+  return (
+    <div
+      style={{
+        minHeight: "60vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <div
+        style={{
+          width: "42px",
+          height: "42px",
+          border: "3px solid var(--border)",
+          borderTopColor: "var(--red)",
+          borderRadius: "50%",
+          animation: "spin 0.8s linear infinite",
+        }}
+      />
+      <style>{`
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
+    </div>
+  );
+}
 
 // Placeholder for not-yet-built chars
 function PlaceholderPage({ name, navigate }) {
@@ -148,7 +196,24 @@ export default function App() {
       case "games":      return <Games      navigate={navigate} />;
       case "ranobe":      return <Ranobe      navigate={navigate} />;
       case "movie":      return <Movie      navigate={navigate} />;
-      // remaining placeholders
+      case "chibi":      return <Chibi      navigate={navigate} />;
+      case "ova":      return <Ova      navigate={navigate} />;
+      case "first":      return <First      navigate={navigate} />;
+      case "karla":      return <Karla      navigate={navigate} />;
+      case "piksis":      return <Piksis      navigate={navigate} />;
+      case "fritz":      return <Fritz      navigate={navigate} />; 
+      case "second":      return <Second      navigate={navigate} />;  
+      case "kit":      return <Kit      navigate={navigate} />;       
+      case "third":      return <Third      navigate={navigate} />;  
+      case "final":      return <Final  navigate={navigate}/>    ;
+      case "magat":      return <Magat  navigate={navigate}/>    ;
+      case "eldian":      return <Eldian  navigate={navigate}/>    ;
+      case "yelena":      return <Elena  navigate={navigate}/>    ;  
+      case "willy":      return <Willy  navigate={navigate}/>    ;  
+      case "sountrack":      return <Soundtrack  navigate={navigate}/>    ; 
+      case "music":      return <Music  navigate={navigate}/>    ;
+      case "fakt":      return <Fakt  navigate={navigate}/>    ;  
+
       default:
         const names = {
           mikasa2: "Микаса Аккерман",
@@ -160,7 +225,9 @@ export default function App() {
   return (
     <>
       <Navbar currentPage={page} navigate={navigate} />
-      {renderPage()}
+      <Suspense fallback={<PageLoader />}>
+        {renderPage()}
+      </Suspense>
     </>
   );
-} 
+}

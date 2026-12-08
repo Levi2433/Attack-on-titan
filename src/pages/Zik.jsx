@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useFadeIn, useBarAnimation } from "../hooks/useAnimations";
 
 export default function Zik({ navigate }) {
@@ -7,7 +7,17 @@ export default function Zik({ navigate }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
+    const [portrait, setPortrait] = useState("anime");
+const portraits = {
+        anime: {
+          src: "https://i.ibb.co/XZrGgr34/Zeke-Jaeger-29-character-image.webp",
+          caption: "Зик Йегер — аниме версия",
+        },
+        manga: {
+          src: "https://i.ibb.co/QFYQrdkL/image.png",
+          caption: "Зик Йегер — оригинал манги",
+        },
+      };
   return (
     <>
       <div className="noise-overlay" />
@@ -17,17 +27,24 @@ export default function Zik({ navigate }) {
         <div className="container">
           <div className="char-portrait fade-in-up">
             <img
-              src="https://i.ibb.co/XZrGgr34/Zeke-Jaeger-29-character-image.webp"
+              src={portraits[portrait].src}
               onError={(e) => {
                 e.target.onerror = null;
-                e.target.src =
-                  "https://placehold.co/400x500/0a1a1a/c0392b?text=Зик";
+                e.target.src = "https://placehold.co/400x500/0a0a0a/c0392b?text=Willy";
               }}
               alt="Зик Йегер"
             />
-            <p className="portrait-caption">
-              Зик Йегер — Воин Марлии · Звероподобный Титан
-            </p>
+             <p className="portrait-caption">{portraits[portrait].caption}</p>
+            <div className="portrait-buttons">
+              <button
+                className={`portrait-btn ${portrait === "anime" ? "active-anime" : ""}`}
+                onClick={() => setPortrait("anime")}
+              >🎬 АНИМЕ</button>
+              <button
+                className={`portrait-btn ${portrait === "manga" ? "active-manga" : ""}`}
+                onClick={() => setPortrait("manga")}
+              >📖 МАНГА</button>
+            </div>
           </div>
           <div className="char-intro fade-in-up delay-1">
             <p className="breadcrumb">

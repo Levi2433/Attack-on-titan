@@ -17,7 +17,7 @@ export default function Movie({ navigate }) {
       studio: "Toho · Nikkatsu",
       budget: "~1,5 млрд иен (~$12 млн)",
       boxOffice: "~$15,6 млн (мировые сборы)",
-      poster: "https://i.ibb.co/qZPrdwW/MV5-BNDY3-Nm-Q4-ZTgt-NTE3-NC00-OWFh-LTg5-Mj-Qt-ZDkx-MTE2-Yjgx-ODdm-Xk-Ey-Xk-Fqc-Gc-V1.jpg",
+      poster: "https://i.ibb.co/8DJ25H70/Attack-on-Titan-film-poster.jpg",
     },
     part2: {
       title: "Атака на Титанов: Конец Света",

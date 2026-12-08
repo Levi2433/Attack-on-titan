@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useFadeIn, useWallParallax } from "../hooks/useAnimations";
 
+
 // ── Rasm importlari ──────────────────────────────────────────
+import attackVideo from "../assets/img/video/attack.mp4";
 import erenImg      from "../assets/img/Eren_Jaeger_29_character_image.webp";
 import mikasaImg    from "../assets/img/Mikasa_Ackermann_29_character_image.webp";
 import arminImg     from "../assets/img/Armin_Arlelt_29_character_image_29.webp";
@@ -26,18 +28,26 @@ import grishaImg    from "../assets/img/Grisha_Jaeger_29_character_image_29.webp
 import kennyImg    from "../assets/img/Kenny_Ackermann_29_character_image_29.webp" 
 import falkoImg    from "../assets/img/Falco_Grice_29_character_image_29.webp" 
 import gabiImg     from "../assets/img/Gabi_Braun_29_character_image_2.webp"
+import karlaImg     from "../assets/img/Carla_Jaeger_29_character_image_29.webp"
+import piksisImg    from "../assets/img/piksis.jpg"
+import fritzImg     from "../assets/img/Fritz_29_character_image_29.webp"
+import KitImg     from "../assets/img/Keith_Sadies_29_character_image_29.webp"
+import TeoImg   from "../assets/img/teo.webp"
+import YelenaImg   from "../assets/img/yelena.png"
+import WillyImg from "../assets/img/willy.jpg"
 
+ 
 
 const characters = [
-  { href: "eren",     img: erenImg,      name: "Эрен Йегер",        role: "Разведкорпус · Носитель Атакующего Титана",                          tags: ["survey", "shifter"] },
-  { href: "mikasa",   img: mikasaImg,    name: "Микаса Аккерман",   role: "Разведкорпус · Лучший солдат выпуска",                               tags: ["survey", "akkerman"] },
-  { href: "armin",    img: arminImg,     name: "Армин Арлерт",      role: "Разведкорпус · Стратег",                                             tags: ["survey", "commander", "shifter"] },
-  { href: "levi",     img: leviImg,      name: "Леви Аккерман",     role: "Разведкорпус · Капитан",                                             tags: ["survey", "akkerman"] },
-  { href: "erwin",    img: erwinImg,     name: "Эрвин Смит",        role: "Разведкорпус · Командующий",                                         tags: ["survey", "commander"] },
-  { href: "hange",    img: hangeImg,     name: "Хандзи Зоэ",        role: "Разведкорпус · Исследователь / Командующий",                         tags: ["survey", "commander"] },
-  { href: "jean",     img: jeanImg,      name: "Жан Кирштейн",      role: "Разведкорпус · Умный опытный солдат",                                tags: ["survey"] },
-  { href: "sasha",    img: sashaImg,     name: "Саша Браус",        role: "Разведкорпус · 104-й выпуск · «Картофельная девочка»",               tags: ["survey"] },
-  { href: "connie",   img: connieImg,    name: "Конни Шпрингер",    role: "Разведкорпус · 104-й выпуск · Солдат из Рагако",                     tags: ["survey"] },
+  { href: "eren",     img: erenImg,      name: "Эрен Йегер",        role: "Разведкорпус · Носитель Атакующего Титана",                          tags: ["survey", "shifter", "paradis"] },
+  { href: "mikasa",   img: mikasaImg,    name: "Микаса Аккерман",   role: "Разведкорпус · Лучший солдат выпуска",                               tags: ["survey", "akkerman", "paradis"] },
+  { href: "armin",    img: arminImg,     name: "Армин Арлерт",      role: "Разведкорпус · Стратег",                                             tags: ["survey", "commander", "shifter","paradis"] },
+  { href: "levi",     img: leviImg,      name: "Леви Аккерман",     role: "Разведкорпус · Капитан",                                             tags: ["survey", "akkerman","paradis"] },
+  { href: "erwin",    img: erwinImg,     name: "Эрвин Смит",        role: "Разведкорпус · Командующий",                                         tags: ["survey", "commander","paradis"] },
+  { href: "hange",    img: hangeImg,     name: "Хандзи Зоэ",        role: "Разведкорпус · Исследователь / Командующий",                         tags: ["survey", "commander","paradis"] },
+  { href: "jean",     img: jeanImg,      name: "Жан Кирштейн",      role: "Разведкорпус · Умный опытный солдат",                                tags: ["survey", "paradis"] },
+  { href: "sasha",    img: sashaImg,     name: "Саша Браус",        role: "Разведкорпус · 104-й выпуск · «Картофельная девочка»",               tags: ["survey","paradis"] },
+  { href: "connie",   img: connieImg,    name: "Конни Шпрингер",    role: "Разведкорпус · 104-й выпуск · Солдат из Рагако",                     tags: ["survey","paradis"] },
   { href: "rainer",   img: rainerImg,    name: "Райнер Браун",      role: "Воин Марлии · Носитель Бронированного Титана · 104-й выпуск",        tags: ["survey", "marley", "shifter"] },
   { href: "berthold", img: bertholdImg,  name: "Бертольдт Гувер",   role: "Воин Марлии · Носитель Колоссального Титана · 104-й выпуск",        tags: ["survey", "marley", "shifter"] },
   { href: "annie",    img: annieImg,     name: "Анни Леонхарт",     role: "Военная полиция / Воин Марлии · Носительница Женского Титана",       tags: ["marley", "shifter"] },
@@ -45,14 +55,21 @@ const characters = [
   { href: "pik",      img: pikImg,       name: "Пик Фингер",        role: "Воин Марлии · Повозочный Титан",                                     tags: ["marley", "shifter"] },
   { href: "porko",    img: porkoImg,     name: "Порко Гальярд",     role: "Воин Марлии · Носитель Зубастого Титана",                            tags: ["marley", "shifter"] },
   { href: "imir",     img: imirFritzImg, name: "Имир Фриц",         role: "Основательница рода · Мать Титанов · Пленница Путей",                tags: [ "shifter"] },
-  { href: "imer",     img: imirImg,      name: "Имир",              role: "Имир — Кадет 104-го корпуса · Зубастый Титан",                       tags: ["survey", "marley", "shifter"] },
+  { href: "imer",     img: imirImg,      name: "Имир",              role: "Имир — Кадет 104-го корпуса · Зубастый Титан",                       tags: ["survey", "paradis", "shifter"] },
   { href: "hummer",   img: hammerImg,    name: "Титан Молот Войны", role: "Оружие семьи Тайбер · Мастер структурного созидания",                tags: [ "marley", "shifter"] },
-  { href: "flock",     img: flock,      name: "Флок",     role: "Разведкорпус · Солдат",                                             tags: ["survey"] },
-  { href: "historia",     img: historiaimg,      name: "Хистория",        role: "Разведкорпус · Королева",                          tags: ["survey",] },
+  { href: "flock",     img: flock,      name: "Флок",     role: "Разведкорпус · Солдат",                                             tags: ["survey","paradis"] },
+  { href: "historia",     img: historiaimg,      name: "Хистория",        role: "Разведкорпус · Королева",                          tags: ["survey","paradis"] },
   { href: "grisha",     img: grishaImg,      name: "Гриша Йегер",        role: "Отец Эрена · Носитель Атакующего Титана",                          tags: ["shifter"] },
-  { href: "kenny",     img: kennyImg,      name: "Кенни Аккерман",        role: "Отец Эрена · Носитель Атакующего Титана",                     tags: [   "akkerman"]     },
+  { href: "kenny",     img: kennyImg,      name: "Кенни Аккерман",        role: "Отец Эрена · Носитель Атакующего Титана",                     tags: [   "akkerman","paradis"]     },
   { href: "falko",     img: falkoImg,      name: "Фалько",        role: "Марли · Носитель Зубастого Титана",                          tags: ["marley", "shifter"] },
   { href: "gabi",     img: gabiImg,      name: "Габи",        role: "Кандидат-Воин → Воин Марлии",                          tags: ["marley" ] },
+  { href: "karla",     img: karlaImg,      name: "Карла",        role: "Мать Эрена · Жена Гриши · Женщина, смерть которой изменила мир",                          tags: ["paradis" ] },
+  { href: "piksis",     img: piksisImg,      name: "Пиксис",        role: "Командующий Южным Гарнизоном · Стена Мария · Кавалер ордена воинской доблести",                          tags: ["paradis" ,"commander" ], },
+  { href: "fritz",     img: fritzImg,      name: "Карл Фриц",        role: "145-й Король Эльдии · Титан Основатель · Архитектор Парадиз",                          tags: ["paradis", "shifter"  ], },
+  { href: "kit",     img: KitImg,      name: "Кит Шадис",        role: "Директор Военной академии · Бывший командующий Разведкорпуса",                          tags: ["paradis", "commander"  ], },
+  { href: "magat",     img: TeoImg,      name: "Тео Магат",        role: "Генерал Марлейской армии · Командующий боевых операций",                          tags: ["paradis", "commander"  ], },
+  { href: "yelena",     img: YelenaImg,      name: "Елена",        role: "Марлейский офицер · Апостол Зика · Архитектор катастрофы",                          tags: ["marley" ] },
+  { href: "willy",     img: WillyImg,      name: "Вилли Тайбер",        role: "Война-господин Марлеи · Наследник Империи Тайбер · Человек, который возжигал войну",                          tags: ["marley" ] },
 ];
 
 const filters = [
@@ -62,6 +79,7 @@ const filters = [
   { label: "Титаны",       value: "shifter" },
   { label: "Марли",        value: "marley" },
   { label: "Акерманы",        value: "akkerman" },
+  { label: "Парадиз",          value: "paradis" },
 ];
 
 export default function Home({ navigate }) {
@@ -82,27 +100,44 @@ export default function Home({ navigate }) {
       <div className="blood-splatter bottom-right" />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
-      <section className="hero">
-        <div className="hero-bg">
-          <div className="wall wall-1" />
-          <div className="wall wall-2" />
-          <div className="wall wall-3" />
-        </div>
-        <div className="hero-content">
-          <p className="hero-pre fade-in-up delay-1">Shingeki no Kyojin</p>
-          <h1 className="hero-title fade-in-up delay-2">
-            <span className="title-main">ATTACK</span>
-            <span className="title-sub">ON TITAN</span>
-          </h1>
-          <div className="hero-divider fade-in-up delay-3">
-            <span />
-            <span className="diamond">◆</span>
-            <span />
-          </div>
-          <p className="hero-tagline fade-in-up delay-4">Вики-энциклопедия</p>
-        </div>
-        <div className="scroll-hint">↓</div>
-      </section>
+     <section className="hero">
+  {/* Background Video */}
+  <video
+  className="hero-video"
+  src={attackVideo}
+  autoPlay
+  loop
+  playsInline
+  
+/>
+
+  {/* Dark Overlay */}
+  <div className="hero-overlay"></div>
+
+  {/* Hero Content */}
+  <div className="hero-content">
+    <p className="hero-pre fade-in-up delay-1">
+      Shingeki no Kyojin
+    </p>
+
+    <h1 className="hero-title fade-in-up delay-2">
+      <span className="title-main">ATTACK</span>
+      <span className="title-sub">ON TITAN</span>
+    </h1>
+
+    <div className="hero-divider fade-in-up delay-3">
+      <span />
+        <span className="diamond">◆</span>
+        <span />
+      </div>
+
+      <p className="hero-tagline fade-in-up delay-4">
+        Вики-энциклопедия
+      </p>
+    </div>
+
+  <div className="scroll-hint">↓</div>
+</section>
 
       {/* ── ABOUT ────────────────────────────────────────────── */}
       <section className="about-section">
